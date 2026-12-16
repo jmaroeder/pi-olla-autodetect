@@ -27,6 +27,7 @@ export interface OllaModelStatus {
   reasoning_levels?: string[] | null;
   reasoning_efforts?: string[] | null;
   model_context_length?: number | null;
+  max_context_window?: number | null;
   max_tokens?: number | null;
 }
 
@@ -149,7 +150,7 @@ export function buildRegisteredModels(models: OllaModel[], statusModels: OllaMod
       thinkingLevelMap,
       input: ["text", "image"],
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-      contextWindow: status?.model_context_length ?? DEFAULT_CONTEXT_WINDOW,
+      contextWindow: status?.max_context_window ?? status?.model_context_length ?? DEFAULT_CONTEXT_WINDOW,
       maxTokens: status?.max_tokens ?? DEFAULT_MAX_TOKENS,
     };
   });

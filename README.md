@@ -46,7 +46,7 @@ Then run `/reload`.
 
 ## How It Works
 
-At startup (and on `/reload`), the extension fetches `{baseUrl}/models` and registers the returned public OpenAI model catalog via `pi.registerProvider()`. It then fetches `{baseUrl}/models/status` to learn which reasoning levels, context window, and max tokens each model accepts. Models without a status entry, or when the status endpoint is unavailable, keep a conservative `262,144`-token context-window fallback. The extension does not adapt requests for individual backends.
+At startup (and on `/reload`), the extension fetches `{baseUrl}/models` and registers the returned public OpenAI model catalog via `pi.registerProvider()`. It then fetches `{baseUrl}/models/status` to learn which reasoning levels, context window, and max tokens each model accepts. The context window comes from `max_context_window` (the window the model actually serves), falling back to `model_context_length` (the model's native capability). Models without a status entry, or when the status endpoint is unavailable, keep a conservative `262,144`-token context-window fallback. The extension does not adapt requests for individual backends.
 
 ## Thinking levels
 

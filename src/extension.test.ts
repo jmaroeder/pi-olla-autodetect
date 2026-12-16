@@ -159,6 +159,19 @@ describe("Olla registration", () => {
     expect(models[0].maxTokens).toBe(65_536);
   });
 
+  it("prefers the served max context window over the native model context length", () => {
+    const servedWindows = [
+      { id: "MLX-Qwen4-6bit", model_alias: "qwen4-35b-a3b-6bit", model_context_length: 1_048_576, max_context_window: 262_144, max_tokens: 32_768, reasoning_levels: ["off", "low"], reasoning_efforts: null },
+      { id: "qwen4-35b-a3b-6bit:1m", model_context_length: 1_048_576, max_context_window: 1_048_576, max_tokens: 32_768, reasoning_levels: ["off", "low"], reasoning_efforts: null },
+    ];
+    const models = buildRegisteredModels(
+      servedWindows.map(({ id }) => ({ id, object: "model", created: 1, owned_by: "olla" })),
+      servedWindows,
+    );
+
+    expect(models.map((model) => model.contextWindow)).toEqual([262_144, 1_048_576]);
+  });
+
   it("falls back to the constant context window when status omits it", () => {
     const models = buildRegisteredModels(
       [{ id: "bonsai25-27b", object: "model", created: 1, owned_by: "olla" }],
